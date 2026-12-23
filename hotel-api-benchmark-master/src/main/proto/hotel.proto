@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package hotel;
+
+option java_multiple_files = true;
+option java_package = "ma.etude.hotel.grpc";
+option java_outer_classname = "HotelProto";
+
+// Protocole 4 : gRPC (binaire, HTTP/2).
+// Memes 4 operations que REST/SOAP/GraphQL, memes champs, meme service metier.
+
+message ReservationRequest {
+  int64 client_id = 1;
+  int64 chambre_id = 2;
+  string date_debut = 3;   // ISO-8601 (yyyy-MM-dd) : neutre pour tous les clients
+  string date_fin = 4;
+  string preferences = 5;
+}
+
+message ReservationReply {
+  int64 id = 1;
+  int64 client_id = 2;
+  string client_nom = 3;
+  string client_prenom = 4;
+  int64 chambre_id = 5;
+  string chambre_type = 6;
+  string date_debut = 7;
+  string date_fin = 8;
+  string preferences = 9;
+}
+
+message ReservationList {
+  repeated ReservationReply reservations = 1;
+}
+
+message ReservationId {
+  int64 id = 1;
+}
+
+message ClientId {
+  int64 client_id = 1;
+}
+
+message Empty {}
+
+message StatsReply {
+  int64 count = 1;
+}
+
+service ReservationService {
+  rpc Create (ReservationRequest) returns (ReservationReply);
+  rpc Get (ReservationId) returns (ReservationReply);
+  rpc ListByClient (ClientId) returns (ReservationList);
+  rpc ListAll (Empty) returns (ReservationList);
+  rpc Update (UpdateRequest) returns (ReservationReply);
+  rpc Delete (ReservationId) returns (Empty);
+  rpc Count (Empty) returns (StatsReply);
+}
+
+message UpdateRequest {
+  int64 id = 1;
+  ReservationRequest payload = 2;
+}

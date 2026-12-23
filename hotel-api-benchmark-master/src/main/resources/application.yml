@@ -1,0 +1,77 @@
+server:
+  port: ${SERVER_PORT:8090}
+  tomcat:
+    threads:
+      max: 400
+      min-spare: 40
+    accept-count: 1000
+    max-connections: 20000
+
+spring:
+  application:
+    name: hotel-api-benchmark
+
+  # -------- Equite : un seul domaine metier, un seul schema pour les 4 protocoles
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:hoteldb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;CACHE_SIZE=131072}
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+    hikari:
+      maximum-pool-size: ${DB_POOL:40}
+      minimum-idle: 10
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+
+  # -------- GraphQL
+  graphql:
+    # GraphiQL charge son UI depuis unpkg.com : desactive ici car le CDN est
+    # inaccessible sur cette machine. La console / fait office d'explorateur.
+    graphiql:
+      enabled: false
+    path: /graphql
+
+  # -------- SOAP
+  webservices:
+    path: /ws
+
+# -------- gRPC
+grpc:
+  server:
+    port: ${GRPC_PORT:9090}
+    max-inbound-message-size: 4194304
+    permit-keep-alive-without-calls: true
+
+pricing:
+  warmup: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: hotel-api-benchmark
+
+logging:
+  level:
+    root: WARN
+    ma.etude.hotel: INFO
+
+benchmark:
+  seed:
+    clients: ${SEED_CLIENTS:200}
+    chambres: ${SEED_CHAMBRES:500}
+    reservations: ${SEED_RESERVATIONS:2000}

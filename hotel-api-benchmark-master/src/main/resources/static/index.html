@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Hotel API Benchmark - REST / SOAP / GraphQL / gRPC</title>
+    <link rel="stylesheet" href="/bench.css"/>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">182</span>
+        <div>
+            <h1>Comparaison des APIs</h1>
+            <p>REST &middot; SOAP &middot; GraphQL &middot; gRPC &mdash; cas hotelier</p>
+        </div>
+    </div>
+    <nav class="actions">
+        <a href="/ws/reservations.wsdl" target="_blank" rel="noopener">WSDL</a>
+        <a href="/actuator/health" target="_blank" rel="noopener">Health</a>
+        <button id="refresh" type="button">Actualiser</button>
+    </nav>
+</header>
+
+<main>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="panel">
+        <h2>Les 4 protocoles sur le meme domaine metier</h2>
+        <table id="protos">
+            <thead><tr><th>Protocole</th><th>Transport</th><th>Etat</th><th>Endroit</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section class="panel">
+        <h2>Tailles de charge utile <span class="hint">mesurees cote serveur</span></h2>
+        <table id="tailles">
+            <thead><tr><th>Taille visee</th><th>REST (JSON)</th><th>SOAP (XML)</th><th>GraphQL</th><th>gRPC (protobuf)</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section class="panel">
+        <h2>Explorateur GraphQL <span class="hint">equivalent GraphiQL, sans CDN</span></h2>
+        <textarea id="gql" spellcheck="false">{ reservationCount }</textarea>
+        <div class="actions"><button id="gql-envoyer" type="button">Executer</button></div>
+        <pre id="gql-resultat">// resultat</pre>
+    </section>
+
+    <section class="panel">
+        <h2>Resultats de la campagne de mesure</h2>
+        <p class="hint">Donnees issues de <code>results/RAPPORT.md</code> : k6 v2.4 + ghz v0.121, 20 s par palier.</p>
+        <table id="campagne">
+            <thead><tr><th>Charge</th><th>Taille</th><th>REST</th><th>SOAP</th><th>GraphQL</th><th>gRPC</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </section>
+</main>
+
+<footer><span>Un seul service metier &middot; une seule base H2 &middot; seule la serialisation change</span></footer>
+<script src="/bench.js"></script>
+</body>
+</html>
